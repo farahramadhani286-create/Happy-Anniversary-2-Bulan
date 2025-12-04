@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Anniversary 2 Bulan</title>
+  <style>
+    /* --- Reset & layout --- */
+    * {box-sizing: border-box; margin:0; padding:0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+    html,body {height:100%}
+    body {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      background: linear-gradient(135deg,#FDEFF9 0%, #FEEFD6 50%, #EAF6FF 100%); /* pastel gradient */
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* --- Card --- */
+    .card {
+      width: min(980px, 95%);
+      background: rgba(255,255,255,0.85);
+      border-radius:20px;
+      box-shadow: 0 10px 40px rgba(20,20,40,0.12);
+      padding:28px;
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:20px;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+      backdrop-filter: blur(4px);
+    }
+
+    /* mobile layout */
+    @media (max-width:880px){
+      .card {grid-template-columns:1fr; padding:18px;}
+      .right {order:2}
+      .left {order:1}
+    }
+
+    /* --- Left content (text + photo) --- */
+    .left h1 {
+      font-size: clamp(20px, 3.2vw, 34px);
+      margin-bottom:8px;
+      letter-spacing:0.2px;
+      color:#2b2b2b;
+    }
+    .sub {
+      color:#6b6b6b;
+      margin-bottom:16px;
+      font-size:15px;
+    }
+
+    .romance-lines {
+      font-size:16px;
+      line-height:1.6;
+      color:#3a3a3a;
+      margin-bottom:18px;
+      min-height:90px;
+    }
+
+    /* typing animation for highlighted line */
+    .typing {
+      font-weight:600;
+      color:#bf4b8a;
+      white-space:nowrap;
+      overflow:hidden;
+      border-right:3px solid rgba(191,75,138,0.9);
+      width:0;
+      animation: type 3.5s steps(36) forwards, blink .8s step-end infinite;
+    }
+    @keyframes type {
+      to { width:100%; border-right: 3px solid transparent; }
+    }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    /* photo */
+    .photo {
+      width:100%;
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow: 0 6px 18px rgba(100,50,80,0.08);
+      border: 6px solid linear-gradient(90deg, transparent, rgba(191,75,138,0.08));
+    }
+    .photo img { display:block; width:100%; height:100%; object-fit:cover; }
+
+    /* --- Right content (video + actions) --- */
+    .right {
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      align-items:center;
+    }
+    .video-thumb {
+      width:100%;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: 0 8px 30px rgba(20,30,60,0.08);
+      cursor:pointer;
+      position:relative;
+    }
+    .video-thumb::after {
+      content:"▶";
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%);
+      font-size:34px;
+      color:rgba(255,255,255,0.95);
+      text-shadow:0 6px 18px rgba(0,0,0,0.25);
+    }
+    .meta {
+      text-align:center;
+      color:#5b5b5b;
+      font-size:14px;
+    }
+    .btns {
+      display:flex;
+      gap:10px;
+      margin-top:8px;
+    }
+    .btn {
+      background:linear-gradient(180deg,#ff98c2,#bf4b8a);
+      color:white;
+      border:none;
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 6px 18px rgba(191,75,138,0.12);
+    }
+    .btn.ghost {
+      background:transparent;
+      border:2px dashed rgba(150,150,150,0.15);
+      color:#6b6b6b;
+      font-weight:600;
+      box-shadow:none;
+    }
+
+    /* floating hearts */
+    .hearts { position:absolute; inset:0; pointer-events:none; }
+    .heart {
+      position:absolute;
+      width:18px; height:18px;
+      transform:translateY(0) rotate(0);
+      opacity:0.9;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 6px 12px rgba(191,75,138,0.12));
+    }
+    .heart svg { width:100%; height:100%; display:block; }
+    @keyframes floatUp {
+      from { transform: translateY(30px) scale(.9) rotate(0); opacity:0; }
+      10% { opacity:1; }
+      to { transform: translateY(-240px) scale(1.1) rotate(20deg); opacity:0; }
+    }
+
+    /* confetti used when pressing celebrate */
+    .confetti-piece {
+      position:absolute;
+      width:8px; height:12px;
+      opacity:0;
+      transform-origin:center;
+      pointer-events:none;
+    }
+
+    /* footer small note */
+    .note {
+      margin-top:10px;
+      font-size:13px;
+      color:#8a8a8a;
+      text-align:center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-label="Anniversary 2 bulan">
+    <!-- floating hearts -->
+    <div class="hearts" aria-hidden="true">
+      <!-- hearts positioned by JS -->
+    </div>
+
+    <div class="left">
+      <h1>Selamat 2 Bulan, Sayang 💖</h1>
+      <div class="sub">Dua bulan perjalanan kecil kita — penuh tawa, pelukan, dan cerita.</div>
+
+      <div class="romance-lines">
+        <div class="typing" id="typed">Di setiap detikku, kamu membuat hari-hariku lebih hangat.</div>
+        <div style="margin-top:8px;">
+          <em>Terima kasih sudah menjadi alasan aku tersenyum.</em><br>
+          Semoga banyak bulan lagi yang akan kita rayakan bersama.
+        </div>
+      </div>
+
+      <!-- photo -->
+      <div class="photo" title="Foto kenangan">
+        <!-- Ganti src dengan foto sendiri -->
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1200&q=80&auto=format&fit=crop" alt="Foto kenangan">
+      </div>
+
+      <p class="note">Tekan tombol <strong>Rayakan</strong> untuk kejutan animasi kecil.</p>
+    </div>
+
+    <div class="right">
+      <div class="video-thumb" id="openVideo" aria-haspopup="dialog" aria-label="Buka video ucapan">
+        <!-- thumbnail video (ganti poster jika perlu) -->
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=60&auto=format&fit=crop" style="width:100%; height:230px; object-fit:cover;" alt="Thumbnail video">
+      </div>
+      <div class="meta">Video kenangan kita — klik untuk memutar</div>
+
+      <div class="btns">
+        <button class="btn" id="celebrateBtn">🎉 Rayakan</button>
+        <button class="btn ghost" id="downloadBtn">📥 Simpan Foto</button>
+      </div>
+    </div>
+
+    <!-- hidden video modal -->
+    <dialog id="videoModal" style="border:none; border-radius:14px; padding:0; max-width:900px; width:95%; box-shadow:0 30px 80px rgba(0,0,0,0.35);">
+      <div style="position:relative; padding:10px; background:#000; border-radius:12px 12px 0 0;">
+        <button id="closeVideo" style="position:absolute; right:12px; top:12px; background:transparent; color:white; border:none; font-size:20px; cursor:pointer">✕</button>
+        <video id="mainVideo" controls style="width:100%; height:500px; display:block; border-radius:8px;" playsinline>
+          <!-- Ganti src dengan video mp4 milikmu -->
+          <source src="sample-video.mp4" type="video/mp4">
+          Video tidak didukung di browser ini.
+        </video>
+      </div>
+    </dialog>
+  </div>
+
+  <!-- confetti container -->
+  <div id="confettiRoot" style="position:fixed; inset:0; pointer-events:none;"></div>
+
+  <script>
+    // -----------------------
+    // Helper: create floating hearts
+    // -----------------------
+    const heartsRoot = document.querySelector('.hearts');
+    function random(min,max){return Math.random()*(max-min)+min}
+    for(let i=0;i<12;i++){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const left = random(2,92);
+      h.style.left = left + '%';
+      h.style.bottom = (random(2,6)) + '%';
+      h.style.animationDuration = random(6,12) + 's';
+      h.style.opacity = random(0.6,1);
+      h.style.transform = `scale(${random(0.7,1.2)})`;
+      h.style.zIndex = 10;
+      h.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 20s-6.5-4.35-9-7.5C-0.5 7 4 3 7.5 5.5 9.2 6.9 10 8.62 12 10.2c2-1.58 2.8-3.3 4.5-4.7C20 3 24.5 7 21 12.5 18.5 15.65 12 20 12 20z" fill="#FF6FA3" />
+        </svg>
+      `;
+      heartsRoot.appendChild(h);
+    }
+
+    // -----------------------
+    // Video modal behavior
+    // -----------------------
+    const openVideo = document.getElementById('openVideo');
+    const videoModal = document.getElementById('videoModal');
+    const mainVideo = document.getElementById('mainVideo');
+    const closeVideo = document.getElementById('closeVideo');
+
+    openVideo.addEventListener('click', ()=> {
+      if(typeof videoModal.showModal === "function"){
+        videoModal.showModal();
+      } else {
+        alert('Browser tidak mendukung dialog, coba buka file di browser lain.');
+      }
+      // autoplay if source available
+      try { mainVideo.currentTime = 0; mainVideo.play().catch(()=>{}); } catch {}
+    });
+    closeVideo.addEventListener('click', ()=> {
+      try { mainVideo.pause(); } catch {}
+      videoModal.close();
+    });
+
+    // close when clicking outside video area
+    videoModal.addEventListener('click', (e)=> {
+      if(e.target === videoModal) { mainVideo.pause(); videoModal.close(); }
+    });
+
+    // -----------------------
+    // Celebrate -> confetti burst
+    // -----------------------
+    const confettiRoot = document.getElementById('confettiRoot');
+    document.getElementById('celebrateBtn').addEventListener('click', ()=> {
+      burstConfetti(80);
+      // small heart pulse animation on card
+      const card = document.querySelector('.card');
+      card.animate([{transform:'scale(1)'},{transform:'scale(1.02)'},{transform:'scale(1)'}], {duration:520, easing:'ease-out'});
+    });
+
+    function burstConfetti(amount){
+      for(let i=0;i<amount;i++){
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = (50 + (Math.random()*260 - 130)) + '%';
+        el.style.top = (50 + (Math.random()*30 - 15)) + '%';
+        el.style.transform = `translate(-50%,-50%) rotate(${Math.random()*360}deg)`;
+        el.style.background = ['#FFB3C6','#FFD7A8','#B8E0FF','#C7FFD8'][Math.floor(Math.random()*4)];
+        el.style.width = (6+Math.random()*10) + 'px';
+        el.style.height = (10+Math.random()*16) + 'px';
+        confettiRoot.appendChild(el);
+        // animate piece
+        const dx = (Math.random()*600 - 300);
+        const dy = (Math.random()*400 - 100) - 200;
+        el.animate([
+          { transform: `translate(0,0) rotate(${Math.random()*360}deg)`, opacity:1 },
+          { transform: `translate(${dx}px, ${dy}px) rotate(${Math.random()*720}deg)`, opacity:0.2 }
+        ], { duration: 1200 + Math.random()*800, easing:'cubic-bezier(.2,.6,.2,1)' });
+        // remove later
+        setTimeout(()=> el.remove(), 2200 + Math.random()*800);
+      }
+    }
+
+    // -----------------------
+    // Download photo button
+    // -----------------------
+    document.getElementById('downloadBtn').addEventListener('click', ()=> {
+      const img = document.querySelector('.photo img');
+      const url = img.src;
+      // If cross-origin prevents download, open in new tab as fallback
+      try {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'foto-kenangan.jpg';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } catch (err) {
+        window.open(url, '_blank');
+      }
+    });
+
+    // -----------------------
+    // Accessibility: keyboard close
+    // -----------------------
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape'){
+        if(videoModal.open){ mainVideo.pause(); videoModal.close(); }
+      }
+    });
+  </script>
+</body>
+</html>
